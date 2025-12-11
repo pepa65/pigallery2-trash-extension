@@ -24,6 +24,6 @@
 3) Restart PiGallery2. After login (role User/Admin/Developer) a Move-to-Trash icon appears on the photo/video in Gallery mode.
 ### Common problems
 * Move fails:
- - Verify if the Trash directory exists and is writable.
- - Verify that the `images` directory is writable (docker: `-v /host/images:/app/data/images:rw`).
- - Check the server logs for the exact error.
+  - Verify if the Trash directory exists and is writable.
+  - Verify that the `images` directory is writable (docker: `-v /host/images:/app/data/images:rw`).
+  - Check the server logs for the exact error.
