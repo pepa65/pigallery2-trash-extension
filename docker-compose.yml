@@ -1,0 +1,31 @@
+services:
+  pigallery2:
+    image: bpatrik/pigallery2:edge-debian-trixie
+    environment:
+      - NODE_ENV=production
+      - PORT=80
+      - TZ=Asia/Bangkok
+      - PG2_TRASH_DIR=/app/data/trash
+    volumes:
+      # CONFIG could be: ./config
+      - "CONFIG:/app/data/config"
+      # TRASH could be: ./trash
+      - "TRASH:/app/data/trash"
+      # DB could be: ./db-data
+      - "DB:/app/data/db"
+      # IMAGES could be: /data/Camera
+      - "IMAGES:/app/data/images:rw"
+      # TMP could be: ./tmp
+      - "TMP:/app/data/tmp"
+    ports:
+      - 0.0.0.0:8081:80
+    restart: always
+    healthcheck:
+      test: wget -qO- -t1 127.0.8.1/heartbeat |grep -q ^OK || exit 1
+      interval: 40s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  db-data:
